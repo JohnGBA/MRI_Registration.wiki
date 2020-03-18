@@ -54,13 +54,13 @@ In our simplified 2D problem, the dataset creation is as follows: one image from
 To access the accuracy of the algorithm, we run a 1000 tests. At each test, the image is transformed with random parameters and the model tries to predict the transformation. It is considered a success if:
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76983446-3193ec00-691c-11ea-82fd-a6ece94315fc.png" width="33%" height="33%">
+<img src="https://user-images.githubusercontent.com/44913276/76983446-3193ec00-691c-11ea-82fd-a6ece94315fc.png" width="50%" height="50%">
 </p>
 
 and 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76983221-cd712800-691b-11ea-9982-68fdbf6649ff.png" width="18%" height="18%">
+<img src="https://user-images.githubusercontent.com/44913276/76983221-cd712800-691b-11ea-9982-68fdbf6649ff.png" width="22%" height="22%">
 </p>
 
 After the accuracy is accessed for this image, the accuracy is then accessed when noise is progressively added to the image. The values on the image range from -100 to 1200.
@@ -81,7 +81,7 @@ That means random forest could be considered for intra-patient exams. What make 
 
 Another regression method tried was **K-nearest neighbors**. It has the advantage of being more robust to noise, having excellent prediction in both Atlas and acquisition dataset; **95%** and a fast prediction time - **100ms**. 
 
-Now with the atlas image the learning time is not much important as it would have to be trained only once, but again the memory required to store the model is too high, 1.5GB. In a 3D scenario it would again explode. 
+Now with the atlas image the learning time is not much important as it would have to be trained only once, but again the memory required to store the model is too high, **1.5GB**. In a 3D scenario it would again explode. 
 
-This concludes that it is not viable to determine the acquisition plans using Knn and random forest,when we consider all position and orientation constraints as unknowns. 
+This concludes that it is not viable to determine the acquisition plans using Knn and random forest, when we consider all position and orientation constraints as unknowns. 
 
