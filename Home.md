@@ -1,5 +1,3 @@
-# MRI_Registration
-
 ## Automatic Registration Methods for MRI images of small animals
 
 
