@@ -15,27 +15,17 @@ By the time this project was done, there was no method to determine the acquisit
 
 ## Illustration of the problem
 
-The small animal is placed in the MRI machine at week 0.
-
-
+The small animal is placed in the MRI machine at week 0 and he is put back on the machine at week X to do a follow-up exam.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76929683-90794700-68c3-11ea-9f9b-ea3b4eeab463.png" width="33%" height="33%">
-</p>
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76925826-82bec400-68b9-11ea-8ebe-8dd26862684a.png" width="33%" height="33%">
-</p>
-
-He is put back on the machine at week X to do another follow-up exam.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76925847-92d6a380-68b9-11ea-8240-81a9703b8020.png" width="33%" height="33%">
+<img src="https://user-images.githubusercontent.com/44913276/76929683-90794700-68c3-11ea-9f9b-ea3b4eeab463.png" width="75%" height="75%">
 </p>
 
 The acquisition volume would be wrong. To have have a compatible volume, the rotation and translation of the small animal inside the machine with relation to the former exam has to be fed to the machine so it can correct itself.
 <p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76925869-9d913880-68b9-11ea-8e53-5a9255078c48.png" width="33%" height="33%">
-</p> 
+<img src="https://user-images.githubusercontent.com/44913276/76929878-fcf44600-68c3-11ea-9cc3-ee12f1a89e17.png" width="75%" height="75%">
+</p>
+
 
 To obtain an MRI image at week x of the same volume as at week x-1, we
 first launch the rapid acquisition of a low resolution image composed of each
