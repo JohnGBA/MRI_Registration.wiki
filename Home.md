@@ -32,23 +32,43 @@ first launch the rapid acquisition of a low resolution image composed of each
 of the three plans of the volume. This image will be called the ‘localizer’. We will readjust this last
 with the 3D volume (in blue on the right on the diagram) previously acquired, which will
 give the translation and rotation factors (according to x, y and theta) to enter into the software
-MRI positioning. So, by launching the acquisition of the full volume at high resolution,
-which will take some time, we are sure to obtain the correct positioning of the volume
-wish.
+MRI positioning. 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/44913276/76927445-b69be880-68bd-11ea-991d-7a6ed0332111.png" width="100%" height="100%">
 </p>
 
-This matching between the MRI images requires a dataset.\
-There are two ways this dataset is created. One is generate it using the previously volume acquired (method called intra-patient).This is method is not ideal as it requires a dataset generation and training of a model for each studied animal. 
+
+## The dataset
+There are two ways the dataset is created. One is generate it using the previously volume acquired (intra-patient method).This method is not ideal as it requires a dataset generation and training of a model for each studied animal. 
 The other is using an atlas image. It is an image created from the average of many other images of a brain.
 The dataset and model using the atlas is created only once, and all registrations will comply to the positioning relative to the atlas.\
 
-
-The dataset creation is as follows: from each slice in the volume, the intensity values of the mid row and mid column are extracted and stored in a matrix. This matrix is later on fed to a regression model.
+In our simplified 2D problem, the dataset creation is as follows: one image from the volume is taken and transformed along the x an y axis and rotated from the center. The chosen transformation was -30 to 30 pixels on x and y axis with a step of 1 pixel and -30 to 30 degrees with 1 theta step. All combination gives a dataset issued from 60x60x60 = 216000 images. From each image, the intensity values of the mid row and mid column are extracted and stored in the dataset matrix that later on is fed to the regression model.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/44913276/76929134-2a3ff480-68c2-11ea-9b2e-ddfb97315c3f.png" width="100%" height="100%">
+</p>
+
+## Metrics and results
+
+To access the accuracy of the algorithm, we run a 1000 tests. At each test, the image is transformed with random parameters and the model tries to predict the transformation. It is considered a success if:
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/44913276/76983446-3193ec00-691c-11ea-82fd-a6ece94315fc.png" width="33%" height="33%">
+</p>
+
+and 
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/44913276/76983221-cd712800-691b-11ea-9982-68fdbf6649ff.png" width="18%" height="18%">
+</p>
+
+After the accuracy is accessed for this image, the accuracy is then accessed when noise is progressively added to the image. 
+
+For the random forest regression with 25 trees, the success rate is 94%, the learning time is 40 minutes and prediction time is 2 milliseconds.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/44913276/76985208-a405cb80-691e-11ea-97cf-5cf6a9af151b.png" width="100%" height="100%">
 </p>
 
 
