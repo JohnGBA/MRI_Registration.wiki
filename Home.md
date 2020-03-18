@@ -65,11 +65,19 @@ and
 
 After the accuracy is accessed for this image, the accuracy is then accessed when noise is progressively added to the image. 
 
-For the random forest regression with 25 trees, the success rate is 94%, the learning time is 40 minutes and prediction time is 2 milliseconds.
+For the random forest regression with 25 trees trained on the acquisition, the success rate is 94%, the learning time is 40 minutes and prediction time is 2 milliseconds.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/44913276/76985208-a405cb80-691e-11ea-97cf-5cf6a9af151b.png" width="100%" height="100%">
 </p>
 
+However, when the model is trained on the atlas image, the accuracy is virtually 0%.
+That means random forest could be considered for intra-patient exams. What make it impractical is the large learning time of 40 minutes and the model that weights 1GB. If more than just one image of the training volume would be used to train the model (3D problem) and considering now the two extra rotation along the other axis, the memory required for the model would easily explode.
+
+Another regression method tried was K-nearest neighbors. It has the advantage of being more robust to noise, having excellent prediction in both Atlas and acquisition dataset; 95% and a fast prediction time - 100ms. 
+
+Now with the atlas image the learning time is not much important as it would have to be trained only once, but again the memory required to store the model is too high, 1.5GB. In a 3D scenario it would again explode. 
+
+This concludes that using Knn and random forest, it is not viable to find the acquisition plan when we consider all position and orientation constraints as unknowns. 
 
 
