@@ -18,7 +18,7 @@ In this code, Random forest is used, but other ML methods can be used such as KN
 ## Illustration of the problem
 
 The small animal is placed in the MRI machine at week 0.
-![image](https://user-images.githubusercontent.com/44913276/76925826-82bec400-68b9-11ea-8ebe-8dd26862684a.png)<!-- .element height="50%" width="50%" -->
+![image](https://user-images.githubusercontent.com/44913276/76925826-82bec400-68b9-11ea-8ebe-8dd26862684a.png){:height="50%" width="50%"}
 
 
 He is put back on the machine at week X to do another follow-up exam.
