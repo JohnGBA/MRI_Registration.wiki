@@ -41,7 +41,7 @@ MRI positioning.
 ## The dataset
 There are two ways the dataset is created. One is generate it using the previously volume acquired (intra-patient method).This method is not ideal as it requires a dataset generation and training of a model for each studied animal. 
 The other is using an atlas image. It is an image created from the average of many other images of a brain.
-The dataset and model using the atlas is created only once, and all registrations will comply to the positioning relative to the atlas.\
+The dataset and model using the atlas is created only once, and all registrations will comply to the positioning relative to the atlas.
 
 In our simplified 2D problem, the dataset creation is as follows: one image from the volume is taken and transformed along the x an y axis and rotated from the center. The chosen transformation was -30 to 30 pixels on x and y axis with a step of 1 pixel and -30 to 30 degrees with 1 theta step. All combination gives a dataset issued from 60x60x60 = 216000 images. From each image, the intensity values of the mid row and mid column are extracted and stored in the dataset matrix that later on is fed to the regression model.
 
@@ -63,21 +63,25 @@ and
 <img src="https://user-images.githubusercontent.com/44913276/76983221-cd712800-691b-11ea-9982-68fdbf6649ff.png" width="18%" height="18%">
 </p>
 
-After the accuracy is accessed for this image, the accuracy is then accessed when noise is progressively added to the image. 
+After the accuracy is accessed for this image, the accuracy is then accessed when noise is progressively added to the image. The values on the image range from -100 to 1200.
 
-For the random forest regression with 25 trees trained on the acquisition, the success rate is 94%, the learning time is 40 minutes and prediction time is 2 milliseconds.
+For the random forest regression with 25 trees trained on the acquisition, the success rate is **94%**, the learning time is **40 minutes** and prediction time is **2 milliseconds**.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/44913276/76985208-a405cb80-691e-11ea-97cf-5cf6a9af151b.png" width="100%" height="100%">
+<img src="https://user-images.githubusercontent.com/44913276/76995267-5c873b80-692e-11ea-9f91-84a447b8f137.png" width="100%" height="100%">
 </p>
 
-However, when the model is trained on the atlas image, the accuracy is virtually 0%.
-That means random forest could be considered for intra-patient exams. What make it impractical is the large learning time of 40 minutes and the model that weights 1GB. If more than just one image of the training volume would be used to train the model (3D problem) and considering now the two extra rotation along the other axis, the memory required for the model would easily explode.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/44913276/76995666-f51dbb80-692e-11ea-8dfe-8d1206e7f33e.png" width="75%" height="75%">
+</p>
 
-Another regression method tried was K-nearest neighbors. It has the advantage of being more robust to noise, having excellent prediction in both Atlas and acquisition dataset; 95% and a fast prediction time - 100ms. 
+
+However, when the model is trained on the atlas image, the accuracy is virtually 0%.
+That means random forest could be considered for intra-patient exams. What make it impractical is the large learning time of 40 minutes and the model that weights **1GB**. If more than just one image of the training volume would be used to train the model (3D problem) and considering now the two extra rotation along the other axis, the memory required for the model would easily explode.
+
+Another regression method tried was **K-nearest neighbors**. It has the advantage of being more robust to noise, having excellent prediction in both Atlas and acquisition dataset; **95%** and a fast prediction time - **100ms**. 
 
 Now with the atlas image the learning time is not much important as it would have to be trained only once, but again the memory required to store the model is too high, 1.5GB. In a 3D scenario it would again explode. 
 
-This concludes that using Knn and random forest, it is not viable to find the acquisition plan when we consider all position and orientation constraints as unknowns. 
-
+This concludes that it is not viable to determine the acquisition plans using Knn and random forest,when we consider all position and orientation constraints as unknowns. 
 
